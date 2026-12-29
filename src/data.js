@@ -71,13 +71,13 @@ export const POLAROIDS = [
 ];
 
 export const REASONS_24 = [
-  { num: 1, tag: 'Growth', text: 'You’ve changed and grown so much—bahut galtiyan hui, par ab jo tum ban gayi ho, that gentle, thoughtful version of you makes me so proud.' },
+  { num: 1, tag: 'Growth', text: 'You’ve changed and grown so much—bahut galtiyan hui, par ab jo tum ban gayi ho, that gentle, thoughtful version of you makes MAALIK so proud.' },
   { num: 2, tag: 'Listener', text: 'You actually listen to each and every little thing I say, even my random late-night rambles.' },
   { num: 3, tag: 'All-In Heart', text: 'You’d genuinely do anything for me without thinking twice—your loyalty feels like home.' },
   { num: 4, tag: 'Haryanba', text: 'Calling Haryana “Haryanba” with full confidence and zero regrets.' },
   { num: 5, tag: 'Fluits', text: 'Making “fluits” sound 10x cuter than any dictionary ever could.' },
   { num: 6, tag: 'Nasse', text: 'Saying “nasse” like it’s the most normal word in the world—and melting me every time.' },
-  { num: 7, tag: 'The 29th Buster', text: 'Getting irritated on 29th Dec thinking I forgot, when our real day is the 30th—cute even when you’re wrong!' },
+  { num: 7, tag: 'The 29th Buster', text: 'Getting irritated on 29th Dec thinking MAALIK forgot, when our real day is the 30th—cute even when you’re wrong!' },
   { num: 8, tag: 'Soft Toy Energy', text: 'You carry literal plushie-level warmth—one hug or sweet voice note from you fixes my whole mood.' },
   { num: 9, tag: 'Charm', text: 'Your effortless charm that turns an ordinary Tuesday call into the highlight of my week.' },
   { num: 10, tag: 'Fun-Loving', text: 'How fun-loving and playful you are—never letting life get boring around us.' },
@@ -114,5 +114,5 @@ export const ANNIVERSARY_LETTER = {
     'Thank you for listening to every word I say, for caring the way only you can, and for still keeping that adorable soft-toy heart inside you. Here’s to year three, more fluits, zero wrong anniversary dates, and a lifetime of us.',
   ],
   signOff: 'Happy 2 Years, my favorite person.',
-  signature: 'Always yours, Lakshay',
+  signature: 'Always yours, MAALIK',
 };

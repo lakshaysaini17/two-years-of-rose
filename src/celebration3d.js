@@ -2,12 +2,13 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 /**
- * Interactive 3D Celebration Scene:
- * - Sculpted 3D Heart formed out of nested luminous parametric line curves
- * - Orbiting "Happy 2 Years Rose · 30 Dec" calligraphic ribbon
- * - Launchable 3D line-burst Fireworks + soft ambient starlight
+ * Interactive 3D Heart-Locket Celebration Scene:
+ * - Sculpted 3D Crystal-Line Heart with glowing rose & gold contours
+ * - Her 6 portrait photos (9:16 uncropped) floating & revolving INSIDE the 3D Heart
+ * - Orbiting "Happy 2 Years, Rose · 30 Dec · Love, MAALIK" ribbon
+ * - Launchable 3D line-burst Fireworks + tap-to-inspect 3D photo frames
  */
-export function mountCelebrationScene(canvas) {
+export function mountCelebrationScene(canvas, photos, onSelectPhoto) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -18,20 +19,20 @@ export function mountCelebrationScene(canvas) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 100);
-  camera.position.set(0.3, 0.4, 6.2);
+  camera.position.set(0.25, 0.35, 6.7);
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.065;
   controls.enablePan = false;
-  controls.minDistance = 2.8;
+  controls.minDistance = 2.6;
   controls.maxDistance = 10.5;
-  controls.target.set(0, 0.1, 0);
+  controls.target.set(0, 0.08, 0);
 
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
     const w = Math.max(rect.width, 280);
-    const h = Math.max(rect.height, 260);
+    const h = Math.max(rect.height, 300);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -43,31 +44,33 @@ export function mountCelebrationScene(canvas) {
   const root = new THREE.Group();
   scene.add(root);
 
-  // --- 3D Layered Line Heart ---
+  // --- Outer 3D Crystal-Line Heart Cage ---
   const heartGroup = new THREE.Group();
-  heartGroup.position.y = 0.15;
+  heartGroup.position.y = 0.14;
   root.add(heartGroup);
 
-  const cDeep = new THREE.Color('#b8184a');
+  const cDeep = new THREE.Color('#a61444');
   const cMid = new THREE.Color('#ff5d8f');
   const cGold = new THREE.Color('#ffe09e');
 
   const heartMat = new THREE.LineBasicMaterial({
     vertexColors: true,
     transparent: true,
-    opacity: 0.92,
+    opacity: 0.78,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
 
-  // Classic 2D heart curve layered across Z depth slices to sculpt a luminous 3D wireframe heart
   const layers = 15;
   const steps = 110;
+  const baseHeartScale = 0.116;
+  const maxZDepth = 1.05;
+
   for (let l = 0; l < layers; l++) {
-    const zNorm = (l / (layers - 1)) * 2 - 1; // -1 .. +1
-    const profileScale = Math.sqrt(Math.max(0.08, 1 - zNorm * zNorm));
-    const scale = 0.078 * profileScale;
-    const zDepth = zNorm * 0.56;
+    const zNorm = (l / (layers - 1)) * 2 - 1;
+    const profileScale = Math.sqrt(Math.max(0.12, 1 - zNorm * zNorm));
+    const scale = baseHeartScale * profileScale;
+    const zDepth = zNorm * maxZDepth;
 
     const positions = new Float32Array((steps + 1) * 3);
     const colors = new Float32Array((steps + 1) * 3);
@@ -87,7 +90,7 @@ export function mountCelebrationScene(canvas) {
       positions[s * 3 + 2] = zDepth;
 
       const edgeGlow = 1 - Math.abs(zNorm);
-      tmp.copy(cDeep).lerp(cMid, 0.4 + 0.6 * edgeGlow).lerp(cGold, Math.pow(edgeGlow, 2) * 0.55);
+      tmp.copy(cDeep).lerp(cMid, 0.35 + 0.65 * edgeGlow).lerp(cGold, Math.pow(edgeGlow, 2) * 0.6);
       colors[s * 3] = tmp.r;
       colors[s * 3 + 1] = tmp.g;
       colors[s * 3 + 2] = tmp.b;
@@ -99,7 +102,7 @@ export function mountCelebrationScene(canvas) {
     heartGroup.add(new THREE.Line(geo, heartMat));
   }
 
-  // Longitudinal heart meridian ribs connecting front-to-back layers
+  // Meridian ribs on the outer heart shell
   const meridianSamples = 20;
   for (let m = 0; m < meridianSamples; m++) {
     const t = (m / meridianSamples) * Math.PI * 2;
@@ -115,10 +118,10 @@ export function mountCelebrationScene(canvas) {
     const tmp = new THREE.Color();
     for (let l = 0; l < layers; l++) {
       const zNorm = (l / (layers - 1)) * 2 - 1;
-      const profileScale = Math.sqrt(Math.max(0.08, 1 - zNorm * zNorm));
-      const scale = 0.078 * profileScale;
-      pts.push(hx * scale, hy * scale, zNorm * 0.56);
-      tmp.copy(cMid).lerp(cGold, (1 - Math.abs(zNorm)) * 0.5);
+      const profileScale = Math.sqrt(Math.max(0.12, 1 - zNorm * zNorm));
+      const scale = baseHeartScale * profileScale;
+      pts.push(hx * scale, hy * scale, zNorm * maxZDepth);
+      tmp.copy(cMid).lerp(cGold, (1 - Math.abs(zNorm)) * 0.55);
       cols.push(tmp.r, tmp.g, tmp.b);
     }
     const geo = new THREE.BufferGeometry();
@@ -127,7 +130,66 @@ export function mountCelebrationScene(canvas) {
     heartGroup.add(new THREE.Line(geo, heartMat));
   }
 
-  // --- Orbiting Anniversary Text Ribbon ---
+  // --- Floating 9:16 Portrait Photo Frames INSIDE the 3D Heart ---
+  const photoCarousel = new THREE.Group();
+  photoCarousel.position.y = 0.08;
+  root.add(photoCarousel);
+
+  const textureLoader = new THREE.TextureLoader();
+  const frameWidth = 0.48;
+  const frameHeight = 0.85; // 9:16 exact portrait aspect!
+  const orbitRadius = 0.72;
+  const photoMeshes = [];
+
+  const borderMat = new THREE.LineBasicMaterial({
+    color: '#ffe09e',
+    transparent: true,
+    opacity: 0.9,
+  });
+
+  const frameBorderPts = [
+    new THREE.Vector3(-frameWidth / 2 - 0.02, -frameHeight / 2 - 0.02, 0.005),
+    new THREE.Vector3(frameWidth / 2 + 0.02, -frameHeight / 2 - 0.02, 0.005),
+    new THREE.Vector3(frameWidth / 2 + 0.02, frameHeight / 2 + 0.02, 0.005),
+    new THREE.Vector3(-frameWidth / 2 - 0.02, frameHeight / 2 + 0.02, 0.005),
+    new THREE.Vector3(-frameWidth / 2 - 0.02, -frameHeight / 2 - 0.02, 0.005),
+  ];
+  const borderGeo = new THREE.BufferGeometry().setFromPoints(frameBorderPts);
+
+  photos.forEach((photo, idx) => {
+    const angle = (idx / photos.length) * Math.PI * 2;
+    const holder = new THREE.Group();
+    holder.position.set(
+      Math.sin(angle) * orbitRadius,
+      Math.sin(angle * 2) * 0.14,
+      Math.cos(angle) * orbitRadius,
+    );
+    holder.rotation.y = angle;
+    photoCarousel.add(holder);
+
+    const tex = textureLoader.load(photo.src);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+
+    const cardGeo = new THREE.PlaneGeometry(frameWidth, frameHeight);
+    const cardMat = new THREE.MeshBasicMaterial({
+      map: tex,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.96,
+    });
+    const cardMesh = new THREE.Mesh(cardGeo, cardMat);
+    cardMesh.userData = { photoIndex: idx };
+    holder.add(cardMesh);
+    photoMeshes.push(cardMesh);
+
+    const frontOutline = new THREE.Line(borderGeo, borderMat);
+    const backOutline = new THREE.Line(borderGeo, borderMat);
+    backOutline.position.z = -0.01;
+    holder.add(frontOutline, backOutline);
+  });
+
+  // --- Orbiting Anniversary Ribbon ---
   function createRibbon() {
     const canvas2d = document.createElement('canvas');
     canvas2d.width = 2048;
@@ -136,12 +198,12 @@ export function mountCelebrationScene(canvas) {
     ctx.clearRect(0, 0, canvas2d.width, canvas2d.height);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = 'italic 600 48px "Georgia", system-ui, serif';
+    ctx.font = 'italic 600 46px "Georgia", system-ui, serif';
     ctx.shadowColor = '#ff7da8';
     ctx.shadowBlur = 16;
     ctx.fillStyle = '#fff0f5';
     ctx.fillText(
-      'Happy 2 Years, Rose  ·  30 Dec  ·  730+ Days of Us  ·  Forever & Counting',
+      'Happy 2 Years, Rose  ·  30 Dec  ·  730+ Days  ·  Love, MAALIK',
       canvas2d.width / 2,
       canvas2d.height / 2,
     );
@@ -150,10 +212,10 @@ export function mountCelebrationScene(canvas) {
     tex.anisotropy = 8;
 
     const segs = 96;
-    const r = 1.92;
+    const r = 2.28;
     const span = Math.PI * 1.25;
     const start = -span * 0.5;
-    const halfH = 0.22;
+    const halfH = 0.23;
     const pos = [];
     const uv = [];
     const idx = [];
@@ -163,7 +225,7 @@ export function mountCelebrationScene(canvas) {
       const th = start + u * span;
       const x = r * Math.sin(th);
       const z = r * Math.cos(th);
-      const y = -0.15 + Math.sin(u * Math.PI) * 0.14;
+      const y = -0.68 + Math.sin(u * Math.PI) * 0.16;
       pos.push(x, y + halfH, z, x, y - halfH, z);
       uv.push(u, 1, u, 0);
       if (i < segs) {
@@ -187,12 +249,38 @@ export function mountCelebrationScene(canvas) {
         blending: THREE.AdditiveBlending,
       }),
     );
-    mesh.rotation.set(0.16, 0, -0.08);
+    mesh.rotation.set(0.14, 0, -0.06);
     return mesh;
   }
 
   const ribbon = createRibbon();
   root.add(ribbon);
+
+  // --- Tap on 3D Photo Card inside Heart ---
+  const raycaster = new THREE.Raycaster();
+  const downPos = new THREE.Vector2();
+  let downTime = 0;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    downPos.set(e.clientX, e.clientY);
+    downTime = performance.now();
+  });
+
+  canvas.addEventListener('pointerup', (e) => {
+    const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+    if (dist > 8 || performance.now() - downTime > 380) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      -((e.clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    raycaster.setFromCamera(ndc, camera);
+    const hits = raycaster.intersectObjects(photoMeshes, false);
+    if (hits.length > 0 && typeof onSelectPhoto === 'function') {
+      onSelectPhoto(hits[0].object.userData.photoIndex);
+    }
+  });
 
   // --- Fireworks Starburst Pool ---
   const bursts = [];
@@ -202,11 +290,11 @@ export function mountCelebrationScene(canvas) {
     const center =
       origin ||
       new THREE.Vector3(
-        (Math.random() - 0.5) * 3.4,
-        0.5 + Math.random() * 1.4,
+        (Math.random() - 0.5) * 3.8,
+        0.55 + Math.random() * 1.45,
         (Math.random() - 0.5) * 1.6,
       );
-    const rays = 26;
+    const rays = 28;
     const positions = new Float32Array(rays * 6);
     const velocities = [];
     const colHex = paletteColors[Math.floor(Math.random() * paletteColors.length)];
@@ -214,7 +302,7 @@ export function mountCelebrationScene(canvas) {
     for (let i = 0; i < rays; i++) {
       const phi = Math.acos(2 * Math.random() - 1);
       const theta = Math.random() * Math.PI * 2;
-      const speed = 1.2 + Math.random() * 1.3;
+      const speed = 1.25 + Math.random() * 1.35;
       velocities.push(
         new THREE.Vector3(
           Math.sin(phi) * Math.cos(theta) * speed,
@@ -267,10 +355,11 @@ export function mountCelebrationScene(canvas) {
 
     if (autoPlay) {
       phase += dt;
-      heartGroup.rotation.y += dt * 0.45;
-      const pulse = 1 + Math.sin(phase * 3.1) * 0.045;
+      heartGroup.rotation.y += dt * 0.34;
+      photoCarousel.rotation.y -= dt * 0.42;
+      const pulse = 1 + Math.sin(phase * 3.0) * 0.035;
       heartGroup.scale.setScalar(pulse);
-      ribbon.rotation.y -= dt * 0.28;
+      ribbon.rotation.y -= dt * 0.24;
     }
 
     for (let b = bursts.length - 1; b >= 0; b--) {
@@ -315,9 +404,9 @@ export function mountCelebrationScene(canvas) {
   return {
     launchFirework,
     launchGrandSalute() {
-      launchFirework(new THREE.Vector3(-1.2, 1.1, 0.2));
-      setTimeout(() => !disposed && launchFirework(new THREE.Vector3(1.2, 1.25, -0.2)), 240);
-      setTimeout(() => !disposed && launchFirework(new THREE.Vector3(0, 1.5, 0.4)), 480);
+      launchFirework(new THREE.Vector3(-1.3, 1.1, 0.2));
+      setTimeout(() => !disposed && launchFirework(new THREE.Vector3(1.3, 1.25, -0.2)), 240);
+      setTimeout(() => !disposed && launchFirework(new THREE.Vector3(0, 1.55, 0.4)), 480);
     },
     setAutoPlay(val) {
       autoPlay = val;

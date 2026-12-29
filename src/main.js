@@ -8,7 +8,7 @@ import {
   POLAROIDS,
   REASONS_24,
 } from './data.js';
-import { createTeriDeewaniSynth } from './music.js';
+import { createSongController } from './music.js';
 import { mountCelebrationScene } from './celebration3d.js';
 
 const burstLayer = document.getElementById('burst-layer');
@@ -23,7 +23,12 @@ const clearKeyBtn = document.getElementById('key-clear');
 const backKeyBtn = document.getElementById('key-back');
 
 const experienceShell = document.getElementById('experience-shell');
+const headerSecretBadge = document.getElementById('header-secret-badge');
+const headerTitle = document.querySelector('.header-title');
 const musicToggleBtn = document.getElementById('music-toggle-btn');
+const ytDrawerBtn = document.getElementById('yt-drawer-btn');
+const ytPlayerDock = document.getElementById('yt-player-dock');
+const chapterNav = document.getElementById('chapter-nav');
 const chapterPills = Array.from(document.querySelectorAll('[data-chapter]'));
 const actSections = Array.from(document.querySelectorAll('.act-section'));
 
@@ -34,9 +39,11 @@ const cntSecs = document.getElementById('cnt-secs');
 
 const busterChoices = Array.from(document.querySelectorAll('[data-buster]'));
 const busterReveal = document.getElementById('buster-reveal');
+const postBusterWrap = document.getElementById('post-buster-wrap');
 const quizContainer = document.getElementById('quiz-container');
 
 const celebrationCanvas = document.getElementById('celebration-canvas');
+const heartPhotoCaption = document.getElementById('heart-photo-caption');
 const toggle3dBtn = document.getElementById('toggle-3d-motion');
 const fireworksBtn = document.getElementById('fireworks-btn');
 const plushieHugBtn = document.getElementById('plushie-hug-btn');
@@ -66,12 +73,24 @@ const letterSignature = document.getElementById('letter-signature');
 const finaleCelebrateBtn = document.getElementById('finale-celebrate-btn');
 const kissStatus = document.getElementById('kiss-status');
 
-const synth = createTeriDeewaniSynth();
 let scene3d = null;
 let is3dAutoPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let enteredPin = '';
 let hugIdx = 0;
 let currentReasonIdx = 0;
+
+function syncMusicButton(playing, buffering = false) {
+  musicToggleBtn.setAttribute('aria-pressed', String(playing));
+  if (buffering) {
+    musicToggleBtn.textContent = '♪ Loading Song…';
+  } else {
+    musicToggleBtn.textContent = playing ? '♪ Teri Deewani: On' : '♪ Play Teri Deewani';
+  }
+}
+
+const song = createSongController('yt-player-slot', ({ isPlaying, isBuffering }) => {
+  syncMusicButton(isPlaying, isBuffering);
+});
 
 // --- Floating Heart & Bow Particle Burst ---
 function spawnBurst(x, y, symbols = ['💗', '🎀', '✨', '🌸'], count = 12) {
@@ -99,7 +118,7 @@ function syncPinDots() {
   });
 }
 
-async function handlePinDigit(digit) {
+function handlePinDigit(digit) {
   if (enteredPin.length >= 4) return;
   enteredPin += digit;
   pinFeedback.textContent = '';
@@ -107,19 +126,16 @@ async function handlePinDigit(digit) {
 
   if (enteredPin.length === 4) {
     if (enteredPin === PASSCODE) {
-      pinFeedback.textContent = 'Unlocked! Happy 2 Years, Rose 💗';
+      pinFeedback.textContent = 'Unlocked! Come see, cutie 💗';
       spawnBurst(window.innerWidth / 2, window.innerHeight / 2, ['💗', '🎀', '🧸', '✨'], 18);
-      try {
-        await synth.start();
-        syncMusicButton(true);
-      } catch {
-        syncMusicButton(false);
-      }
+      song.play();
       setTimeout(() => {
         gateScreen.hidden = true;
         experienceShell.hidden = false;
         window.scrollTo(0, 0);
-      }, 420);
+        // Re-trigger play once experience shell is visible on mobile browsers
+        song.play();
+      }, 360);
     } else {
       pinFeedback.textContent = 'Close, cutie — try your birthday day & month (0501)!';
       gateCard.classList.remove('is-shake');
@@ -163,15 +179,17 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// --- Music Toggle ---
-function syncMusicButton(playing) {
-  musicToggleBtn.setAttribute('aria-pressed', String(playing));
-  musicToggleBtn.textContent = playing ? '♪ Teri Deewani: On' : '♪ Teri Deewani: Off';
-}
+// --- Song & Mini-Player Controls ---
+musicToggleBtn.addEventListener('click', () => {
+  const wantsPlay = song.toggle();
+  syncMusicButton(wantsPlay, wantsPlay);
+});
 
-musicToggleBtn.addEventListener('click', async () => {
-  const nowPlaying = await synth.toggle();
-  syncMusicButton(nowPlaying);
+ytDrawerBtn.addEventListener('click', () => {
+  const expanded = ytPlayerDock.classList.toggle('is-expanded');
+  ytPlayerDock.classList.toggle('is-compact', !expanded);
+  ytDrawerBtn.setAttribute('aria-expanded', String(expanded));
+  ytDrawerBtn.textContent = expanded ? 'Hide Video' : 'Video';
 });
 
 // --- Live 2-Year Counter ---
@@ -206,12 +224,18 @@ function goToChapter(chapterId) {
 
   if (chapterId === 'act-celebration') {
     if (!scene3d) {
-      scene3d = mountCelebrationScene(celebrationCanvas);
+      scene3d = mountCelebrationScene(celebrationCanvas, POLAROIDS, (photoIdx) => {
+        const photo = POLAROIDS[photoIdx];
+        if (photo) {
+          heartPhotoCaption.textContent = `${photo.date}: ${photo.caption}`;
+          song.playSparkleChime();
+        }
+      });
       scene3d.setAutoPlay(is3dAutoPlaying);
       sync3dMotionBtn();
     }
     scene3d.launchGrandSalute();
-    synth.playSparkleChime();
+    song.playSparkleChime();
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -225,14 +249,20 @@ document.querySelectorAll('[data-next-chapter]').forEach((btn) => {
   btn.addEventListener('click', () => goToChapter(btn.dataset.nextChapter));
 });
 
-// --- Act 1: Date Buster & Dictionary Quiz ---
+// --- Act 1: Date Buster Reveal -> Unlocks 2-Year Header, Counter & Chapters ---
 busterChoices.forEach((btn) => {
   btn.addEventListener('click', (e) => {
     busterChoices.forEach((b) => b.classList.remove('is-picked'));
     btn.classList.add('is-picked');
     busterReveal.hidden = false;
-    spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || 280, ['🎉', '🎀', '💗', '😂'], 14);
-    synth.playSparkleChime();
+    postBusterWrap.hidden = false;
+    chapterNav.hidden = false;
+    headerSecretBadge.textContent = '2 Years · 30 Dec';
+    headerTitle.textContent = 'For Rose 🧸💗';
+    document.title = 'For Rose · 2 Years of Us';
+
+    spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || 280, ['🎉', '🎀', '💗', '😂'], 16);
+    song.playSparkleChime();
   });
 });
 
@@ -293,10 +323,10 @@ toggle3dBtn.addEventListener('click', () => {
 
 fireworksBtn.addEventListener('click', () => {
   if (scene3d) scene3d.launchGrandSalute();
-  synth.playSparkleChime();
+  song.playSparkleChime();
 });
 
-plushieHugBtn.addEventListener('click', (e) => {
+plushieHugBtn.addEventListener('click', () => {
   plushieHugBtn.classList.remove('is-squished');
   void plushieHugBtn.offsetWidth;
   plushieHugBtn.classList.add('is-squished');
@@ -306,10 +336,10 @@ plushieHugBtn.addEventListener('click', (e) => {
 
   const rect = plushieHugBtn.getBoundingClientRect();
   spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ['🧸', '💗', '🎀', '✨'], 12);
-  synth.playSparkleChime();
+  song.playSparkleChime();
 });
 
-// --- Act 3: Polaroid Carousel (CSS Scroll-Snap) ---
+// --- Act 3: Uncropped 9:16 Portrait Polaroid Carousel ---
 let activeSlideIndex = 0;
 let pendingSlideTarget = null;
 let scrollDebounce = null;
@@ -326,6 +356,9 @@ function renderCarousel() {
     slide.setAttribute('role', 'group');
     slide.setAttribute('aria-roledescription', 'slide');
     slide.setAttribute('aria-label', `${idx + 1} of ${POLAROIDS.length}`);
+
+    const frame = document.createElement('div');
+    frame.className = 'polaroid-frame';
 
     const img = document.createElement('img');
     img.className = 'polaroid-img';
@@ -345,7 +378,8 @@ function renderCarousel() {
     caption.textContent = photo.caption;
 
     meta.append(dateBadge, caption);
-    slide.append(img, meta);
+    frame.append(img, meta);
+    slide.appendChild(frame);
     polaroidTrack.appendChild(slide);
 
     const dot = document.createElement('button');
@@ -474,11 +508,11 @@ openLetterBtn.addEventListener('click', (e) => {
   envelopeClosed.hidden = true;
   letterPaper.hidden = false;
   spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || 300, ['💌', '💗', '🎀', '✨'], 16);
-  synth.playSparkleChime();
+  song.playSparkleChime();
 });
 
 finaleCelebrateBtn.addEventListener('click', (e) => {
-  kissStatus.textContent = 'Received!! Lakshay says happy 2 years, cutie 😘🧸💗';
+  kissStatus.textContent = 'Received!! MAALIK says happy 2 years, cutie 😘🧸💗';
   spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || 360, ['😘', '💗', '🎀', '🧸', '✨'], 20);
-  synth.playSparkleChime();
+  song.playSparkleChime();
 });
