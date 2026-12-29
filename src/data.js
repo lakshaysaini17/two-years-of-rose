@@ -106,7 +106,7 @@ export const PLUSHIE_HUGS = [
 ];
 
 export const ANNIVERSARY_LETTER = {
-  greeting: 'Dear Rose,',
+  greeting: 'Dear Khachar,',
   paragraphs: [
     'First of all—happy 30th December, jaan! Yes, the 30th… NOT the 29th! Seeing you get all irritated yesterday while I quietly sat smiling and finishing this surprise for you was honestly too cute to spoil.',
     'Two whole years. Seven hundred and thirty days of laughs, late-night talks, silly arguments, “Haryanba”, “fluits”, “nasse”, and memories I wouldn’t trade for anything in the world.',

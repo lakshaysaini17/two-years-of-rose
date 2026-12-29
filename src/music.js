@@ -1,4 +1,5 @@
 const YOUTUBE_VIDEO_ID = 'zZasH6qkn8M';
+const START_SECONDS = 60;
 
 /**
  * YouTube IFrame Player wrapper for "Teri Deewani" (https://youtu.be/zZasH6qkn8M)
@@ -10,6 +11,7 @@ export function createSongController(playerElementId, onStatusChange) {
   let isReady = false;
   let wantsPlay = false;
   let isPlaying = false;
+  let hasSeekedStart = false;
   let chimeCtx = null;
 
   function loadYouTubeApi() {
@@ -40,6 +42,7 @@ export function createSongController(playerElementId, onStatusChange) {
         autoplay: 0,
         controls: 1,
         playsinline: 1,
+        start: START_SECONDS,
         loop: 1,
         playlist: YOUTUBE_VIDEO_ID,
         rel: 0,
@@ -54,6 +57,11 @@ export function createSongController(playerElementId, onStatusChange) {
         },
         onStateChange(event) {
           const state = event.data;
+          if (state === window.YT.PlayerState.ENDED) {
+            ytPlayer.seekTo(START_SECONDS, true);
+            ytPlayer.playVideo();
+            return;
+          }
           isPlaying = state === window.YT.PlayerState.PLAYING;
           if (typeof onStatusChange === 'function') {
             onStatusChange({
@@ -73,6 +81,10 @@ export function createSongController(playerElementId, onStatusChange) {
     try {
       ytPlayer.unMute();
       ytPlayer.setVolume(85);
+      if (!hasSeekedStart) {
+        ytPlayer.seekTo(START_SECONDS, true);
+        hasSeekedStart = true;
+      }
       ytPlayer.playVideo();
       return true;
     } catch {

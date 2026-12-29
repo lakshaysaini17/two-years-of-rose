@@ -887,12 +887,13 @@ body {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
-.letter-greeting {
+.card .letter-greeting {
   margin: 0 0 0.8rem;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.35rem;
-  color: #a61e4d;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #9c1743;
 }
 
 .letter-body p {
