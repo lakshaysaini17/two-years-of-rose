@@ -1,0 +1,18 @@
+{
+  "name": "two-years-of-rose",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "2 Years of Us — An interactive 3D celebration, mystery reveal, Polaroids, 24 reasons, and anniversary letter for Rose",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

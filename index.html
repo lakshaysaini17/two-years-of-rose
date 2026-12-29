@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="A 2-year anniversary surprise crafted for Rose — 30 Dec."
+    />
+    <meta name="theme-color" content="#1a0812" />
+    <title>For Rose · 2 Years of Us</title>
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
+
+    <!-- GATE 0: PASSCODE LOCK (0501) -->
+    <section id="gate-screen" class="gate-screen" aria-labelledby="gate-title">
+      <div class="gate-card">
+        <div class="plushie-peek" aria-hidden="true">
+          <svg class="plushie-svg" viewBox="0 0 140 115" width="124" height="102">
+            <!-- Bear ears -->
+            <circle cx="34" cy="30" r="18" fill="#d99b78" />
+            <circle cx="34" cy="30" r="10" fill="#f7c4c9" />
+            <circle cx="106" cy="30" r="18" fill="#d99b78" />
+            <circle cx="106" cy="30" r="10" fill="#f7c4c9" />
+            <!-- Cute pink bow -->
+            <path d="M96 20 L110 14 L106 26 Z" fill="#ff5d8f" />
+            <path d="M122 28 L108 32 L110 20 Z" fill="#ff5d8f" />
+            <circle cx="108" cy="24" r="4.5" fill="#ffd1df" />
+            <!-- Bear head -->
+            <ellipse cx="70" cy="58" rx="44" ry="38" fill="#e6ac89" />
+            <!-- Rosy cheeks -->
+            <ellipse cx="44" cy="64" rx="8" ry="5" fill="#ff85a8" opacity="0.55" />
+            <ellipse cx="96" cy="64" rx="8" ry="5" fill="#ff85a8" opacity="0.55" />
+            <!-- Eyes -->
+            <circle cx="52" cy="52" r="4.5" fill="#2b141a" />
+            <circle cx="50.5" cy="50.5" r="1.5" fill="#ffffff" />
+            <circle cx="88" cy="52" r="4.5" fill="#2b141a" />
+            <circle cx="86.5" cy="50.5" r="1.5" fill="#ffffff" />
+            <!-- Snout -->
+            <ellipse cx="70" cy="65" rx="15" ry="11" fill="#fff0e8" />
+            <ellipse cx="70" cy="61" rx="5.5" ry="3.8" fill="#421c24" />
+            <path d="M64 68 Q70 74 76 68" fill="none" stroke="#421c24" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Little paws holding card -->
+            <ellipse cx="38" cy="96" rx="13" ry="9" fill="#d99b78" />
+            <ellipse cx="102" cy="96" rx="13" ry="9" fill="#d99b78" />
+            <path d="M64 95 C64 90, 70 90, 70 94 C70 90, 76 90, 76 95 C76 101, 70 105, 70 105 C70 105, 64 101, 64 95 Z" fill="#ff5d8f" />
+          </svg>
+        </div>
+
+        <p class="eyebrow">A Private Surprise · 30 Dec</p>
+        <h1 id="gate-title">Hey Rose 🎀</h1>
+        <p class="gate-sub">
+          Something special is tucked inside for our 2 years. Enter your secret 4-digit passcode (your birthday day &amp; month) to open it.
+        </p>
+
+        <div class="pin-dots" aria-live="polite" aria-label="Entered passcode digits">
+          <span class="pin-dot" data-dot="0"></span>
+          <span class="pin-dot" data-dot="1"></span>
+          <span class="pin-dot" data-dot="2"></span>
+          <span class="pin-dot" data-dot="3"></span>
+        </div>
+
+        <p id="pin-feedback" class="pin-feedback" role="status" aria-live="polite"></p>
+
+        <div class="keypad" role="group" aria-label="Passcode keypad">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <button type="button" class="key-btn key-action" id="key-clear" aria-label="Clear passcode">Clear</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-action" id="key-back" aria-label="Backspace">⌫</button>
+        </div>
+
+        <button type="button" id="hint-toggle-btn" class="text-link-btn" aria-expanded="false">
+          Need a hint?
+        </button>
+        <p id="hint-text" class="hint-text" hidden>
+          Day + Month of your birthday in 4 digits (e.g., 5 Jan → 0501).
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN EXPERIENCE (VISIBLE AFTER UNLOCK) -->
+    <div id="experience-shell" class="experience-shell" hidden>
+      <header class="sticky-header">
+        <div class="header-top">
+          <div class="header-brand">
+            <span class="mini-badge">2 Years · 30 Dec</span>
+            <h2 class="header-title">For Rose 🧸💗</h2>
+          </div>
+
+          <button type="button" id="music-toggle-btn" class="pill-btn music-btn" aria-pressed="true">
+            ♪ Teri Deewani: On
+          </button>
+        </div>
+
+        <nav class="chapter-nav" aria-label="Anniversary chapters">
+          <button type="button" class="chapter-pill is-active" data-chapter="act-mystery">1. Mystery</button>
+          <button type="button" class="chapter-pill" data-chapter="act-celebration">2. 3D Heart</button>
+          <button type="button" class="chapter-pill" data-chapter="act-memories">3. Photos</button>
+          <button type="button" class="chapter-pill" data-chapter="act-reasons">4. 24 Reasons</button>
+          <button type="button" class="chapter-pill" data-chapter="act-letter">5. Letter</button>
+        </nav>
+      </header>
+
+      <main class="journey-main">
+        <!-- ACT 1: THE 29TH VS 30TH BUSTER + DICTIONARY QUIZ -->
+        <section id="act-mystery" class="act-section is-active" aria-labelledby="mystery-heading">
+          <div class="card hero-counter-card">
+            <p class="eyebrow">Together Since 30 Dec 2024</p>
+            <h1 id="mystery-heading">Wait… Before We Celebrate</h1>
+            <div id="live-counter" class="live-counter" aria-label="Time together counter">
+              <div class="counter-box"><span id="cnt-days">730</span><small>Days</small></div>
+              <div class="counter-box"><span id="cnt-hours">00</span><small>Hours</small></div>
+              <div class="counter-box"><span id="cnt-mins">00</span><small>Mins</small></div>
+              <div class="counter-box"><span id="cnt-secs">00</span><small>Secs</small></div>
+            </div>
+          </div>
+
+          <article class="card buster-card">
+            <p class="card-kicker">Part 1 · The Big Date Mystery</p>
+            <h3>Quick question, Ms. Rose… why were you so irritated at me yesterday (29 Dec)? 😤🎀</h3>
+            <div id="buster-choices" class="choice-stack">
+              <button type="button" class="choice-btn" data-buster="29">
+                “Because you forgot our anniversary on the 29th!”
+              </button>
+              <button type="button" class="choice-btn" data-buster="30">
+                “Wait… let me double-check the calendar…”
+              </button>
+            </div>
+
+            <div id="buster-reveal" class="reveal-box" hidden>
+              <p class="reveal-badge">BUSTED, CUTIE! 🎉</p>
+              <p class="reveal-copy">
+                Our anniversary is <strong>30 December</strong>—NOT the 29th!! You stayed grumpy at me a whole day early, and I didn’t spoil it because I was busy putting this surprise together for you. Happy real 2-Year Anniversary, Rose!
+              </p>
+            </div>
+          </article>
+
+          <article class="card quiz-card">
+            <p class="card-kicker">Part 2 · Rose’s Official Dictionary</p>
+            <h3>How well do you know your own iconic words?</h3>
+            <div id="quiz-container" class="quiz-container"></div>
+          </article>
+
+          <div class="act-footer">
+            <button type="button" class="primary-btn" data-next-chapter="act-celebration">
+              Unlock Your 3D Celebration ✨ →
+            </button>
+          </div>
+        </section>
+
+        <!-- ACT 2: 3D HEART + FIREWORKS + SQUISHY PLUSHIE -->
+        <section id="act-celebration" class="act-section" aria-labelledby="celebration-heading" hidden>
+          <div class="card stage-card">
+            <div class="stage-head">
+              <div>
+                <p class="card-kicker">2 Years of Us</p>
+                <h2 id="celebration-heading">Spin Our 3D Starlight Heart</h2>
+              </div>
+              <button type="button" id="toggle-3d-motion" class="pill-btn">Pause</button>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas
+                id="celebration-canvas"
+                aria-label="Interactive 3D glowing heart made of lines with Happy 2 Years Rose ribbon and fireworks"
+              ></canvas>
+            </div>
+
+            <div class="stage-actions">
+              <button type="button" id="fireworks-btn" class="primary-btn">
+                Launch Fireworks 🎆
+              </button>
+            </div>
+          </div>
+
+          <div class="card plushie-card">
+            <div class="plushie-row">
+              <button
+                type="button"
+                id="plushie-hug-btn"
+                class="plushie-button"
+                aria-label="Squish the teddy plushie for a cute message"
+              >
+                <svg class="plushie-buddy" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+                  <circle cx="30" cy="30" r="16" fill="#d99b78" />
+                  <circle cx="30" cy="30" r="9" fill="#f7c4c9" />
+                  <circle cx="90" cy="30" r="16" fill="#d99b78" />
+                  <circle cx="90" cy="30" r="9" fill="#f7c4c9" />
+                  <ellipse cx="60" cy="84" rx="34" ry="28" fill="#e6ac89" />
+                  <ellipse cx="60" cy="86" rx="20" ry="17" fill="#fff0e8" />
+                  <ellipse cx="60" cy="52" rx="36" ry="31" fill="#e6ac89" />
+                  <ellipse cx="38" cy="57" rx="7" ry="4.5" fill="#ff7aa2" opacity="0.6" />
+                  <ellipse cx="82" cy="57" rx="7" ry="4.5" fill="#ff7aa2" opacity="0.6" />
+                  <circle cx="46" cy="47" r="4" fill="#2b141a" />
+                  <circle cx="44.8" cy="45.8" r="1.4" fill="#fff" />
+                  <circle cx="74" cy="47" r="4" fill="#2b141a" />
+                  <circle cx="72.8" cy="45.8" r="1.4" fill="#fff" />
+                  <ellipse cx="60" cy="57" rx="12" ry="9" fill="#fff0e8" />
+                  <ellipse cx="60" cy="54" rx="4.5" ry="3.2" fill="#421c24" />
+                  <path d="M55 60 Q60 65 65 60" fill="none" stroke="#421c24" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M53 84 C53 79, 60 79, 60 83 C60 79, 67 79, 67 84 C67 90, 60 95, 60 95 C60 95, 53 90, 53 84 Z" fill="#ff5d8f" />
+                </svg>
+              </button>
+              <div class="plushie-copy">
+                <p class="card-kicker">Soft Toy Corner 🧸</p>
+                <h3>Tap Bear for a Squishy Hug</h3>
+                <p id="plushie-msg" class="plushie-msg" aria-live="polite">
+                  Tap the bear whenever you want an instant virtual cuddle.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="act-footer">
+            <button type="button" class="primary-btn" data-next-chapter="act-memories">
+              See Your Polaroids 📸 →
+            </button>
+          </div>
+        </section>
+
+        <!-- ACT 3: SWIPEABLE POLAROID GALLERY -->
+        <section id="act-memories" class="act-section" aria-labelledby="memories-heading" hidden>
+          <div class="card carousel-card">
+            <p class="card-kicker">6 Favorite Frames</p>
+            <h2 id="memories-heading">Every Shade of Rose</h2>
+            <p class="sub-copy">Swipe through the Polaroids—tap the arrows or dots below.</p>
+
+            <section
+              class="carousel"
+              aria-roledescription="carousel"
+              aria-label="Photos of Rose"
+            >
+              <div class="carousel-controls">
+                <button type="button" class="carousel-btn" data-direction="previous" aria-label="Previous photo">
+                  ← Prev
+                </button>
+                <button type="button" class="carousel-btn" data-direction="next" aria-label="Next photo">
+                  Next →
+                </button>
+              </div>
+
+              <div id="polaroid-track" class="carousel-track" tabindex="0" role="group" aria-label="Photo slides"></div>
+
+              <p id="carousel-status" class="visually-hidden" role="status" aria-live="polite"></p>
+              <nav id="carousel-markers" class="carousel-markers" aria-label="Choose a photo"></nav>
+            </section>
+          </div>
+
+          <div class="act-footer">
+            <button type="button" class="primary-btn" data-next-chapter="act-reasons">
+              Read All 24 Reasons 💗 →
+            </button>
+          </div>
+        </section>
+
+        <!-- ACT 4: 24 REASONS -->
+        <section id="act-reasons" class="act-section" aria-labelledby="reasons-heading" hidden>
+          <div class="card reasons-spotlight-card">
+            <div class="reasons-head">
+              <div>
+                <p class="card-kicker">1 Reason for Every Month</p>
+                <h2 id="reasons-heading">24 Reasons I Adore You</h2>
+              </div>
+              <button type="button" id="toggle-all-reasons-btn" class="pill-btn" aria-expanded="false">
+                View All 24
+              </button>
+            </div>
+
+            <div class="reason-card-view">
+              <div class="reason-meta">
+                <span id="reason-num" class="line-badge">Reason 01 / 24</span>
+                <span id="reason-tag" class="reason-tag">Growth</span>
+              </div>
+              <p id="reason-text" class="reason-text" aria-live="polite"></p>
+              <div class="reason-nav">
+                <button type="button" id="prev-reason-btn" class="pill-btn">← Prev</button>
+                <button type="button" id="next-reason-btn" class="pill-btn accent-pill">Next Reason →</button>
+              </div>
+            </div>
+
+            <ol id="all-reasons-grid" class="all-reasons-grid" hidden></ol>
+          </div>
+
+          <div class="act-footer">
+            <button type="button" class="primary-btn" data-next-chapter="act-letter">
+              Open Your 2-Year Letter 💌 →
+            </button>
+          </div>
+        </section>
+
+        <!-- ACT 5: SEALED ANNIVERSARY LETTER -->
+        <section id="act-letter" class="act-section" aria-labelledby="letter-heading" hidden>
+          <div class="card envelope-card">
+            <p class="card-kicker">Final Chapter</p>
+            <h2 id="letter-heading">For Your Eyes Only, Rose</h2>
+
+            <div id="envelope-closed" class="envelope-closed">
+              <div class="envelope-art" aria-hidden="true">
+                <div class="env-flap"></div>
+                <div class="wax-seal">R ♥ L</div>
+              </div>
+              <button type="button" id="open-letter-btn" class="primary-btn">
+                Break Wax Seal &amp; Read Letter 💌
+              </button>
+            </div>
+
+            <article id="letter-paper" class="letter-paper" hidden>
+              <h3 id="letter-greeting" class="letter-greeting"></h3>
+              <div id="letter-body" class="letter-body"></div>
+              <p id="letter-signoff" class="letter-signoff"></p>
+              <p id="letter-signature" class="letter-signature"></p>
+
+              <div class="letter-actions">
+                <button type="button" id="finale-celebrate-btn" class="primary-btn">
+                  Send a Squishy Kiss Back 😘💗
+                </button>
+                <button type="button" class="pill-btn" data-next-chapter="act-mystery">
+                  Replay from Start
+                </button>
+              </div>
+              <p id="kiss-status" class="kiss-status" role="status" aria-live="polite"></p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
