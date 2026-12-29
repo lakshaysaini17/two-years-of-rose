@@ -111,7 +111,7 @@ export const ANNIVERSARY_LETTER = {
     'First of all—happy 30th December, jaan! Yes, the 30th… NOT the 29th! Seeing you get all irritated yesterday while I quietly sat smiling and finishing this surprise for you was honestly too cute to spoil.',
     'Two whole years. Seven hundred and thirty days of laughs, late-night talks, silly arguments, “Haryanba”, “fluits”, “nasse”, and memories I wouldn’t trade for anything in the world.',
     'What makes me fall for you even harder today isn’t just how cute, charming, and fun-loving you are—it’s how much you’ve grown. Haan, pehle bahut galtiyan hui, par jis tarah tumne khud ko badla hai, har chhoti baat suni hai, aur har kadam pe mera saath diya hai… seeing you become this sweet, caring, near-perfect version of yourself means everything to me.',
-    'Thank you for listening to every word I say, for caring the way only you can, and for still keeping that adorable soft-toy heart inside you. Here’s to year three, more fluits, zero wrong anniversary dates, and a lifetime of us.',
+    'Thank you for listening to every word I say, for caring the way only you can, and for still keeping that adorable soft-toy heart inside you. Here’s to year three, more fluits, zero wrong dates full of laughter and happiness with each other.',
   ],
   signOff: 'Happy 2 Years, my favorite person.',
   signature: 'Always yours, MAALIK',
